@@ -48,11 +48,11 @@ public class BioBuzzBotOpmode extends OpMode {
         strafe = gamepad1.left_stick_x;
         rotate = gamepad1.right_stick_x;
 
-        outtakeOn = gamepad1.right_bumper;
-        outtakeOff = gamepad1.left_bumper;
+        outtakeOn = gamepad2.right_bumper;
+        outtakeOff = gamepad2.left_bumper;
 
-        hoodAngle = gamepad1.right_trigger;
-        swivelAngle = gamepad1.left_trigger;
+        hoodAngle = gamepad2.right_trigger;
+        swivelAngle = gamepad2.left_trigger;
 
         intakeIn = gamepad1.x;
         intakeOut = gamepad1.a;
