@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.opmode.teleop;
 
+import com.acmerobotics.dashboard.FtcDashboard;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
@@ -31,6 +32,7 @@ public class BioBuzzBotOpmode extends OpMode {
         turret.init(hardwareMap);
         outtakeOn = outtakeOff = false;
         hoodAngle = swivelAngle = 0.0;
+
     }
 
     @Override
@@ -54,9 +56,9 @@ public class BioBuzzBotOpmode extends OpMode {
         hoodAngle = gamepad2.right_trigger;
         swivelAngle = gamepad2.left_trigger;
 
-        intakeIn = gamepad1.x;
-        intakeOut = gamepad1.a;
-        intakeStop = gamepad1.dpad_down;
+        intakeIn = gamepad2.x;
+        intakeOut = gamepad2.a;
+        intakeStop = gamepad2.dpad_down;
 
         drive.driveFieldRelative(forward, strafe, rotate);
         intake.updateIntakeState(intakeIn, intakeOut, intakeStop);

@@ -5,8 +5,6 @@ import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
 
-import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
-
 @Config
 public class Turret {
 
@@ -28,7 +26,8 @@ public class Turret {
     public static double MIN_SWIVEL_ANGLE = 0.0;
     public static double MAX_HOOD_ANGLE = 90.0;
     public static double MIN_HOOD_ANGLE = 0.0;
-    public static double MAX_OUTTAKE_SPEED = 1.0;
+    public static double DESIRED_OUTTAKE_SPEED = 0.5;
+    public static double MIN_OUTTAKE_SPEED = 1.0;
 
     public void init(HardwareMap hwMap) {
         servoHood = hwMap.get(Servo.class, "servo_hood");
@@ -49,6 +48,7 @@ public class Turret {
         servoTurretSwivel.setPosition(swivelAngle);
     }
 
+
     private void setOuttakeSpeed() {
 //        if (motorOuttake.isOverCurrent() || overCurrentCount > MAX_OVERCURRENT_COUNT) {
 //            overCurrentCount++;
@@ -60,7 +60,7 @@ public class Turret {
     }
 
     public void enableOuttake() {
-        motorOuttake.setPower(MAX_OUTTAKE_SPEED);
+        motorOuttake.setPower(DESIRED_OUTTAKE_SPEED);
     }
 
     public void disableOuttake() {
