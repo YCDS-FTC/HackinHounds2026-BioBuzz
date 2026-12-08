@@ -1,7 +1,15 @@
 package org.firstinspires.ftc.teamcode.sensor;
 
+import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose2D;
+
+import java.util.Locale;
 
 public class Odometry {
 
@@ -11,25 +19,47 @@ public class Odometry {
      * the audience, and Y increases as you move towards the blue alliance.
      * */
 
-    // TODO: declare an instance of a GoBildaPinpointDriver
+    private GoBildaPinpointDriver odo; // Declare OpMode member for the Odometry Computer
 
     // xOffset and yOffset are specified in millimeters
     // read goBilda pinpoint documentation for details on how to set these values
-    public void init(HardwareMap hwMap, double xOffset, double yOffset, GoBildaPinpointDriver.EncoderDirection xEncoder, GoBildaPinpointDriver.EncoderDirection yEncoder) {
-        // TODO: initialize the GoBildaPinpointDriver from the hardware map
-        // TODO: set the x and y offsets
-        // TODO: set the encoder resolution
-        // TODO: set the encoder directions
-        // TODO: reset the position and IMU
+    public void init(HardwareMap hwMap, double xOffset, double yOffset, GoBildaPinpointDriver.EncoderDirection xEncoderDir, GoBildaPinpointDriver.EncoderDirection yEncoderDir) {
+        odo = hwMap.get(GoBildaPinpointDriver.class,"odo");
+        odo.setOffsets(xOffset, yOffset, DistanceUnit.MM); //these are tuned for 3110-0002-0001 Product Insight #1
+        odo.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        odo.setEncoderDirections(xEncoderDir, yEncoderDir);
+        odo.resetPosAndIMU();
     }
 
-    // TODO: add void method to resetPosAndIMU
+    public void resetPosAndIMU() {
+        odo.resetPosAndIMU();
+    }
 
-    // TODO: add void method that updates odometry data (call once per cycle)
+    public void update() {
+        odo.update();
+    }
+
+    public Pose2D getPose2D() {
+        return odo.getPosition();
+    }
+
+    public double getXPosition(DistanceUnit distanceUnit) {
+        return getPose2D().getX(distanceUnit);
+    }
+
+    public double getYPosition(DistanceUnit distanceUnit) {
+        return getPose2D().getY(distanceUnit);
+    }
+
+    public double getHeading(AngleUnit angleUnit) {
+        return getPose2D().getHeading(angleUnit);
+    }
+
+    public String getPositionString(DistanceUnit distanceUnit, AngleUnit angleUnit) {
+        return String.format(Locale.US, "{X: %.3f, Y: %.3f, H: %.3f}", getXPosition(distanceUnit), getYPosition(distanceUnit), getHeading(angleUnit));
+    }
 
     // TODO: add a method that sets the position (x, y, and heading)
-
-    // TODO: add getter to get position (x, y, and heading) return as a String
 
     // TODO: add method to get velocity (x, y, and heading) return as String
 
