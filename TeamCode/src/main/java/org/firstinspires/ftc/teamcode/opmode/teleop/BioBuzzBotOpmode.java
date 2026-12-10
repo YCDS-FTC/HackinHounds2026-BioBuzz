@@ -36,7 +36,7 @@ public class BioBuzzBotOpmode extends OpMode {
         intakeIn = intakeOut = false;
         transfer.init(hardwareMap);
         turret.init(hardwareMap);
-        odo.init(hardwareMap, -156.104, -82.0, GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.REVERSED);
+        odo.init(hardwareMap, DistanceUnit.MM, -156.104, -82.0, GoBildaPinpointDriver.EncoderDirection.REVERSED, GoBildaPinpointDriver.EncoderDirection.REVERSED);
         outtakeOn = outtakeOff = false;
         hoodAngle = swivelAngle = 0.0;
     }
@@ -73,6 +73,6 @@ public class BioBuzzBotOpmode extends OpMode {
         turret.setHoodAngle(hoodAngle);
         turret.setTurretAngle(swivelAngle);
 
-        telemetry.addData("Position", odo.getPositionString(DistanceUnit.INCH, AngleUnit.DEGREES));
+        telemetry.addData("Position - ", odo.getPositionString(DistanceUnit.INCH, AngleUnit.DEGREES));
     }
 }
