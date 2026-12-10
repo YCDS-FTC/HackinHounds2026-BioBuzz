@@ -45,7 +45,7 @@ public class BioBuzzzAutoSimple extends OpMode {
         // the starting field coordinates on the following line are for the RED side, and may be incorrect ...
         // will definitely need to change starting position when moving to Pedro since it seems to use a different coordinate system
         // than what is described in the goBilda pinpoint documentation
-        odo.setPosition(DistanceUnit.INCH, 135.0, 15.0, AngleUnit.DEGREES, 270.0);
+        odo.setPosition(DistanceUnit.INCH, 135.0, 15.0, AngleUnit.DEGREES, 180);
         state = State.MOVING_FORWARD;
         outtakeOn = outtakeOff = false;
         hoodAngle = swivelAngle = 0.0;
@@ -56,9 +56,18 @@ public class BioBuzzzAutoSimple extends OpMode {
         // TODO: move forward 6 inches
         // moving forward, should reduce the xPosition by 6 inches from 135 to 129
         // if coordinate assumptions are correct
+
+        odo.update();
+        double xPosition = odo.getXPosition(DistanceUnit.INCH);
+
         switch (state) {
             case MOVING_FORWARD:
-                drive.driveFieldRelative(-0.5, 0.0, 0.0); // move forward at half speed
+                if (xPosition < 129.0) {
+                    drive.driveFieldRelative(0.0, 0.0, 0.0);
+                    state = State.STOPPED;
+                } else {
+                    drive.driveFieldRelative(-0.5, 0.0, 0.0); // move forward at half speed
+                }
                 break;
             case STOPPED:
                 drive.driveFieldRelative(0.0, 0.0, 0.0);
