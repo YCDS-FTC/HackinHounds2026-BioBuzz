@@ -64,7 +64,7 @@ public class BioBuzzBotOpmode extends OpMode {
 
         intakeIn = gamepad2.x;
         intakeOut = gamepad2.a;
-        intakeStop = gamepad2.dpad_down;
+        intakeStop = gamepad2.y;
 
         drive.driveFieldRelative(forward, strafe, rotate);
         intake.updateIntakeState(intakeIn, intakeOut, intakeStop);

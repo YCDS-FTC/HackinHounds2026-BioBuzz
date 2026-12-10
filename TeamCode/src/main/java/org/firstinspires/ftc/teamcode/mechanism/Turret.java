@@ -26,7 +26,7 @@ public class Turret {
     public static double MIN_SWIVEL_ANGLE = 0.0;
     public static double MAX_HOOD_ANGLE = 90.0;
     public static double MIN_HOOD_ANGLE = 0.0;
-    public static double DESIRED_OUTTAKE_SPEED = 0.5;
+    public static double DESIRED_OUTTAKE_SPEED = 0.475;
     public static double MIN_OUTTAKE_SPEED = 1.0;
 
     public void init(HardwareMap hwMap) {
