@@ -18,14 +18,13 @@ public class Odometry {
      * is on the field. They start at the center of the field at 0,0,0. X increases as you move towards
      * the audience, and Y increases as you move towards the blue alliance.
      * */
-
     private GoBildaPinpointDriver odo; // Declare OpMode member for the Odometry Computer
 
     // xOffset and yOffset are specified in millimeters
     // read goBilda pinpoint documentation for details on how to set these values
-    public void init(HardwareMap hwMap, double xOffset, double yOffset, GoBildaPinpointDriver.EncoderDirection xEncoderDir, GoBildaPinpointDriver.EncoderDirection yEncoderDir) {
+    public void init(HardwareMap hwMap, DistanceUnit distanceUnit, double xOffset, double yOffset, GoBildaPinpointDriver.EncoderDirection xEncoderDir, GoBildaPinpointDriver.EncoderDirection yEncoderDir) {
         odo = hwMap.get(GoBildaPinpointDriver.class,"odo");
-        odo.setOffsets(xOffset, yOffset, DistanceUnit.MM); //these are tuned for 3110-0002-0001 Product Insight #1
+        odo.setOffsets(xOffset, yOffset, distanceUnit); // these are tuned for 3110-0002-0001 Product Insight #1
         odo.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         odo.setEncoderDirections(xEncoderDir, yEncoderDir);
         odo.resetPosAndIMU();
@@ -59,8 +58,9 @@ public class Odometry {
         return String.format(Locale.US, "{X: %.3f, Y: %.3f, H: %.3f}", getXPosition(distanceUnit), getYPosition(distanceUnit), getHeading(angleUnit));
     }
 
-    // TODO: add a method that sets the position (x, y, and heading)
+    public void setPosition(DistanceUnit distanceUnit, double xPosition, double yPosition, AngleUnit angleUnit, double heading) {
+        odo.setPosition(new Pose2D(distanceUnit, xPosition, yPosition, angleUnit, heading));
+    }
 
     // TODO: add method to get velocity (x, y, and heading) return as String
-
 }
