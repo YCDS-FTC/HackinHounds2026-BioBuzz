@@ -1,6 +1,6 @@
 package org.firstinspires.ftc.teamcode.sensor;
 
-import static org.firstinspires.ftc.robotcore.external.BlocksOpModeCompanion.hardwareMap;
+import static android.os.SystemClock.sleep;
 
 import com.qualcomm.hardware.gobilda.GoBildaPinpointDriver;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -28,6 +28,7 @@ public class Odometry {
         odo.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         odo.setEncoderDirections(xEncoderDir, yEncoderDir);
         odo.resetPosAndIMU();
+        sleep(300);  // wait for IMU to calibrate after calling resetPosAndIMU()
     }
 
     public void resetPosAndIMU() {

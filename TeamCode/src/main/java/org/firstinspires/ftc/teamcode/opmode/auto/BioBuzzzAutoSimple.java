@@ -45,7 +45,7 @@ public class BioBuzzzAutoSimple extends OpMode {
         // the starting field coordinates on the following line are for the RED side, and may be incorrect ...
         // will definitely need to change starting position when moving to Pedro since it seems to use a different coordinate system
         // than what is described in the goBilda pinpoint documentation
-        odo.setPosition(DistanceUnit.INCH, 135.0, 15.0, AngleUnit.DEGREES, 180);
+        odo.setPosition(DistanceUnit.INCH, -63.0, -57.0, AngleUnit.DEGREES, 0);
         state = State.MOVING_FORWARD;
         outtakeOn = outtakeOff = false;
         hoodAngle = swivelAngle = 0.0;
