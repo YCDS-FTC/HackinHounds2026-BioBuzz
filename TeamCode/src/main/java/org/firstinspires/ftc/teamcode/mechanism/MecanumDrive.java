@@ -1,17 +1,12 @@
 package org.firstinspires.ftc.teamcode.mechanism;
-import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.hardware.DcMotor;
-import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import com.qualcomm.robotcore.hardware.IMU;
-
-import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
 
 public class MecanumDrive {
 
     private DcMotor frontLeftMotor, backLeftMotor, frontRightMotor, backRightMotor;
-    private IMU imu;
-    private double headingOffset;
+//    private IMU imu;
+//    private double headingOffset;
 
     public void init(HardwareMap hwMap) {
         frontRightMotor = hwMap.get(DcMotor.class, "front_right_motor"); // port 2
@@ -27,13 +22,14 @@ public class MecanumDrive {
         frontLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         backLeftMotor.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        imu = hwMap.get(IMU.class, "imu");
-
-        RevHubOrientationOnRobot RevOrientation = new RevHubOrientationOnRobot(
-                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
-                RevHubOrientationOnRobot.UsbFacingDirection.UP);
-
-        imu.initialize(new IMU.Parameters(RevOrientation));
+// replacing with PinPoint
+//        imu = hwMap.get(IMU.class, "imu");
+//
+//        RevHubOrientationOnRobot RevOrientation = new RevHubOrientationOnRobot(
+//                RevHubOrientationOnRobot.LogoFacingDirection.LEFT,
+//                RevHubOrientationOnRobot.UsbFacingDirection.UP);
+//
+//        imu.initialize(new IMU.Parameters(RevOrientation));
     }
 
     private void drive(double forward, double strafe, double rotate) {
@@ -56,28 +52,36 @@ public class MecanumDrive {
         backLeftMotor.setPower(maxSpeed * (backLeftPower / maxPower));
     }
 
-    public void driveFieldRelative(double forward, double strafe, double rotate) {
-        double theta = Math.atan2(forward, strafe);
-        double r = Math.hypot(strafe, forward);
+//    public void driveFieldRelative(double forward, double strafe, double rotate) {
+//        double theta = Math.atan2(forward, strafe);
+//        double r = Math.hypot(strafe, forward);
+//
+//        theta = AngleUnit.normalizeRadians(theta -
+//                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS) + headingOffset);
+//
+//        double newForward = r * Math.sin(theta);
+//        double newStrafe = r * Math.cos(theta);
+//
+//        this.drive(newForward, newStrafe, rotate);
+//    }
 
-        theta = AngleUnit.normalizeRadians(theta -
-                imu.getRobotYawPitchRollAngles().getYaw(AngleUnit.RADIANS) + headingOffset);
+    // using external imu to get heading; heading must be supplied in radians
+    public void driveFieldRelative(double forward, double strafe, double rotate, double heading) {
+        double newForward = forward * Math.cos(heading) - strafe * Math.sin(heading);
+        double newStrafe = forward * Math.sin(heading) + strafe * Math.cos(heading);
 
-        double newForward = r * Math.sin(theta);
-        double newStrafe = r * Math.cos(theta);
-
-        this.drive(newForward, newStrafe, rotate);
+        drive(newForward, newStrafe, rotate);
     }
 
     public void driveRobotRelative(double forward, double strafe, double rotate) {
         drive(forward, strafe, rotate);
     }
 
-    public void resetYaw() {
-        imu.resetYaw();
-    }
-
-    public void setHeadingOffset(double radiansOffset) {
-        headingOffset = radiansOffset;
-    }
+//    public void resetYaw() {
+//        imu.resetYaw();
+//    }
+//
+//    public void setHeadingOffset(double radiansOffset) {
+//        headingOffset = radiansOffset;
+//    }
 }
