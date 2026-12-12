@@ -35,7 +35,7 @@ public class Intake {
     }
 
     public void enableIntakeEgest() {
-        motorIntake.setPower(-1.0);
+        motorIntake.setPower(-0.5);
     }
 
     public void disableIntake() {

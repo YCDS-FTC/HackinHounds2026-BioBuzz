@@ -27,6 +27,7 @@ public class Turret {
     public static double MAX_HOOD_ANGLE = 90.0;
     public static double MIN_HOOD_ANGLE = 0.0;
     public static double DESIRED_OUTTAKE_SPEED = 0.475;
+    public static double DESIRED_OUTTAKE_VELOCITY = 10000;
     public static double MIN_OUTTAKE_SPEED = 1.0;
 
     public void init(HardwareMap hwMap) {
@@ -49,22 +50,24 @@ public class Turret {
     }
 
 
-    private void setOuttakeSpeed() {
-//        if (motorOuttake.isOverCurrent() || overCurrentCount > MAX_OVERCURRENT_COUNT) {
-//            overCurrentCount++;
-//            motorOuttake.setPower(0.0);
-//        }
-//        else {
-            motorOuttake.setPower(outtakeSpeed);
-//        }
-    }
+//    private void setOuttakeSpeed() {
+////        if (motorOuttake.isOverCurrent() || overCurrentCount > MAX_OVERCURRENT_COUNT) {
+////            overCurrentCount++;
+////            motorOuttake.setPower(0.0);
+////        }
+////        else {
+//            motorOuttake.setPower(outtakeSpeed);
+////        }
+//    }
 
     public void enableOuttake() {
         motorOuttake.setPower(DESIRED_OUTTAKE_SPEED);
+        // motorOuttake.setVelocity(DESIRED_OUTTAKE_VELOCITY);
     }
 
     public void disableOuttake() {
         motorOuttake.setPower(0.0);
+//         motorOuttake.setVelocity(0.0);
     }
 
     public void updateOuttakeState(boolean outtakeOn, boolean outtakeOff) {

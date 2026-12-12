@@ -84,9 +84,9 @@ public class BioBuzzBotTeleOp extends OpMode {
         hoodAngle = gamepad2.right_trigger;
         swivelAngle = gamepad2.left_trigger;
 
-        intakeIn = gamepad2.x;
-        intakeOut = gamepad2.a;
-        intakeStop = gamepad2.y;
+        intakeIn = gamepad1.x;
+        intakeOut = gamepad1.a;
+        intakeStop = gamepad1.y;
 
         odo.update();
         heading = odo.getHeading(AngleUnit.RADIANS) - Math.toRadians(DRIVER_FORWARD_DEG);
