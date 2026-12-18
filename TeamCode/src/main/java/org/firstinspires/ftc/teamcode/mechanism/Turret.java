@@ -4,12 +4,15 @@ import com.acmerobotics.dashboard.config.Config;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.seattlesolvers.solverslib.controller.PIDFController;
 
 @Config
 public class Turret {
 
+
     private Servo servoHood, servoTurretSwivel;
     private DcMotorEx motorOuttake;
+    private PIDFController shooterController;
 
     private  double outtakeSpeed;
     //private int overCurrentCount;
@@ -29,6 +32,12 @@ public class Turret {
     public static double DESIRED_OUTTAKE_SPEED = 0.46; // down from .475
     public static double DESIRED_OUTTAKE_VELOCITY = 10000;
     public static double MIN_OUTTAKE_SPEED = 1.0;
+    public static double p = 0;
+    public static double i = 0.0;
+    public static double d = 0;
+    public static double f = 0;
+
+
 
     public void init(HardwareMap hwMap) {
         servoHood = hwMap.get(Servo.class, "servo_hood");
@@ -37,6 +46,7 @@ public class Turret {
         motorOuttake.setMode(DcMotorEx.RunMode.RUN_USING_ENCODER);
         motorOuttake.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         currentShooterState = shooterState.OFF;
+        this.shooterController = new PIDFController(p,i,d,f);
         //motorOuttake.setCurrentAlert(MAX_CURRENT, CurrentUnit.AMPS);
         //overCurrentCount = 0;
     }
