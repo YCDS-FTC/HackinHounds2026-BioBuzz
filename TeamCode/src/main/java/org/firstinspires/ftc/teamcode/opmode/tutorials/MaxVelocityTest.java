@@ -3,61 +3,59 @@ package org.firstinspires.ftc.teamcode.opmode.tutorials;
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
-import com.qualcomm.robotcore.eventloop.opmode.LinearOpMode;
-import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
-import org.firstinspires.ftc.robotcore.internal.ftdi.eeprom.FT_EE_232A_Ctrl;
-
 @Config
-@TeleOp
-public class MaxVelocityTest extends LinearOpMode {
-    DcMotorEx motor;
-    double currentVelocity;
-    double maxVelocity = 0.0;
+@Utility(name = "MaxVelocityTest")
+public class MaxVelocityTest extends OpMode {
 
     private FtcDashboard ftcDashboard;
-     PIDFController shooterController;
+
+    DcMotorEx motorOuttake;
+    PIDFController motorOuttakeController;
+    double currentVelocity;
+    double highestVelocity = 0.0;
 
     public static double p = 0.0;
     public static double i = 0.0;
     public static double d = 0.0;
     public static double f = 0.0;
-
     public static double target = 0.0;
 
     @Override
-    public void runOpMode() {
+    public void init() {
         ftcDashboard = FtcDashboard.getInstance();
         ftcDashboard.setTelemetryTransmissionInterval(25);
-        motor = hardwareMap.get(DcMotorEx.class, "motor_outtake");
-        motor.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
-        motor.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
-        shooterController = new PIDFController(p,i,d,f);
-        waitForStart();
 
-        while (opModeIsActive()) {
-            shooterController.setPIDF(p,i,d,f);
+        motorOuttake = hardwareMap.get(DcMotorEx.class, "motor_outtake");
+        motorOuttake.setMode(DcMotor.RunMode.STOP_AND_RESET_ENCODER);
+        motorOuttake.setMode(DcMotor.RunMode.RUN_WITHOUT_ENCODER);
+        motorOuttakeController = new PIDFController(p, i, d, f);
+    }
 
+    @Override
+    public void loop() {
+        motorOuttakeController.setPIDF(p, i, d, f);
+        double power = motorOuttakeController.calculate(motorOuttake.getVelocity(), target);
+        motorOuttake.setPower(power);
+        currentVelocity = motorOuttake.getVelocity();
 
-            double power = shooterController.calculate(motor.getVelocity(), target);
-            motor.setPower(power);
-            currentVelocity = motor.getVelocity();
-
-            if (currentVelocity > maxVelocity) {
-                maxVelocity = currentVelocity;
-            }
-
-            TelemetryPacket packet = new TelemetryPacket();
-            packet.put("target", target);
-            packet.put("motorVelocity", currentVelocity);
-            ftcDashboard.sendTelemetryPacket(packet);
-            telemetry.addData("Current Velocity", currentVelocity);
-            telemetry.addData("Maximum Velocity", maxVelocity);
-            telemetry.addData("Target", target);
-            telemetry.update();
+        if (currentVelocity > highestVelocity) {
+            highestVelocity = currentVelocity;
         }
+
+        TelemetryPacket packet = new TelemetryPacket();
+        packet.put("target", target);
+        packet.put("outtakeVelocity", currentVelocity);
+        ftcDashboard.sendTelemetryPacket(packet);
+
+        telemetry.addData("Current Velocity: ", currentVelocity);
+        telemetry.addData("Highest Velocity: ", highestVelocity);
+        telemetry.addData("Target: ", target);
+        telemetry.update();
     }
 }
