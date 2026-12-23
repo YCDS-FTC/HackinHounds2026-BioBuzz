@@ -18,6 +18,8 @@ public class Odometry {
      * is on the field. They start at the center of the field at 0,0,0. X increases as you move towards
      * the audience, and Y increases as you move towards the blue alliance.
      * */
+    private static final long IMU_RESET_CALIBRATION_DELAY_MS = 300; // milliseconds
+
     private GoBildaPinpointDriver odo; // Declare OpMode member for the Odometry Computer
 
     // xOffset and yOffset are specified in millimeters
@@ -27,12 +29,15 @@ public class Odometry {
         odo.setOffsets(xOffset, yOffset, distanceUnit); // these are tuned for 3110-0002-0001 Product Insight #1
         odo.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
         odo.setEncoderDirections(xEncoderDir, yEncoderDir);
-        odo.resetPosAndIMU();
-        sleep(300);  // wait for IMU to calibrate after calling resetPosAndIMU()
     }
 
-    public void resetPosAndIMU() {
+    // reset the Pinpoint and set the pose. Blocks for 300 ms, so call it only
+    // during init, with the robot still. Do NOT use this method in an Autonomous
+    // or TeleOp loop!!!!
+    public void resetToPose(DistanceUnit distanceUnit, double x, double y, AngleUnit angleUnit, double heading) {
         odo.resetPosAndIMU();
+        sleep(IMU_RESET_CALIBRATION_DELAY_MS);
+        setPosition(distanceUnit, x, y, angleUnit, heading);
     }
 
     public void update() {
