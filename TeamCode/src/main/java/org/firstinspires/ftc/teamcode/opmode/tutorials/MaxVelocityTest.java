@@ -56,6 +56,7 @@ public class MaxVelocityTest extends LinearOpMode {
             ftcDashboard.sendTelemetryPacket(packet);
             telemetry.addData("Current Velocity", currentVelocity);
             telemetry.addData("Maximum Velocity", maxVelocity);
+            telemetry.addData("Target", target);
             telemetry.update();
         }
     }
