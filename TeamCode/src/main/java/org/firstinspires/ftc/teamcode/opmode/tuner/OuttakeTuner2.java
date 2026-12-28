@@ -1,4 +1,4 @@
-package org.firstinspires.ftc.teamcode.opmode.tuners;
+package org.firstinspires.ftc.teamcode.opmode.tuner;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
