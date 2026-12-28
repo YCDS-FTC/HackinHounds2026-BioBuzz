@@ -1,11 +1,10 @@
-package org.firstinspires.ftc.teamcode.opmode.tutorials;
+package org.firstinspires.ftc.teamcode.opmode.tuners;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
 import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
-import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
@@ -57,7 +56,7 @@ public class OuttakeTuner2 extends OpMode {
         packet.put("d", d);
         packet.put("f", f);
         packet.put("target", target);
-        packet.put("outtakeVelocity", currentVelocity);
+        packet.put("currentVelocity", currentVelocity);
         ftcDashboard.sendTelemetryPacket(packet);
 
         telemetry.addData("Current Velocity: ", currentVelocity);
