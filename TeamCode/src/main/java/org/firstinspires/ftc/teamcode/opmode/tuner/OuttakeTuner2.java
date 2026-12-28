@@ -21,6 +21,7 @@ public class OuttakeTuner2 extends OpMode {
     PIDFController motorOuttakeController;
     double currentVelocity;
     double highestVelocity = 0.0;
+    double tpsrpmConverion = 60/28;
 
     public static double p = 0.0;
     public static double i = 0.0;
@@ -42,10 +43,9 @@ public class OuttakeTuner2 extends OpMode {
     @Override
     public void loop() {
         motorOuttakeController.setPIDF(p, i, d, f);
-        double power = motorOuttakeController.calculate(motorOuttake.getVelocity(), target);
+        double power = motorOuttakeController.calculate(currentVelocity, target);
         motorOuttake.setPower(power);
-        currentVelocity = motorOuttake.getVelocity();
-
+        currentVelocity = tpsrpmConverion * motorOuttake.getVelocity();
         if (currentVelocity > highestVelocity) {
             highestVelocity = currentVelocity;
         }
