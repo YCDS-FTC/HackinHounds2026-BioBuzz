@@ -9,11 +9,14 @@ import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.seattlesolvers.solverslib.controller.PIDFController;
 
+import org.firstinspires.ftc.robotcore.external.Telemetry;
+
 @Config
-@Utility(name = "MaxVelocityTest")
-public class MaxVelocityTest extends OpMode {
+@Utility(name = "OuttakeTuner")
+public class OuttakeTuner extends OpMode {
 
     private FtcDashboard ftcDashboard;
+    private Telemetry dashboardTelemetry;
 
     DcMotorEx motorOuttake;
     PIDFController motorOuttakeController;
@@ -49,6 +52,10 @@ public class MaxVelocityTest extends OpMode {
         }
 
         TelemetryPacket packet = new TelemetryPacket();
+        packet.put("p", p);
+        packet.put("i", i);
+        packet.put("d", d);
+        packet.put("f", f);
         packet.put("target", target);
         packet.put("outtakeVelocity", currentVelocity);
         ftcDashboard.sendTelemetryPacket(packet);
