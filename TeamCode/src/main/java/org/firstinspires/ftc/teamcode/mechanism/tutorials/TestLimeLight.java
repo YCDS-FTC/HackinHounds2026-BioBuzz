@@ -2,33 +2,44 @@ package org.firstinspires.ftc.teamcode.mechanism.tutorials;
 
 import com.qualcomm.hardware.limelightvision.LLResult;
 import com.qualcomm.hardware.limelightvision.Limelight3A;
+import com.qualcomm.hardware.rev.RevHubOrientationOnRobot;
 import com.qualcomm.robotcore.eventloop.opmode.Autonomous;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.hardware.IMU;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.Pose3D;
+import org.firstinspires.ftc.robotcore.external.navigation.YawPitchRollAngles;
 
 @Autonomous
 public class TestLimeLight extends OpMode {
-    private Limelight3A limelight3A;
+    private Limelight3A limelight;
+    private IMU imu;
 
     @Override
     public void init() {
-        limelight3A = hardwareMap.get(Limelight3A.class, "limelight");
-        limelight3A.pipelineSwitch(0);
+        limelight = hardwareMap.get( Limelight3A.class, "limelight");
+        limelight.pipelineSwitch(3);
+        imu = hardwareMap.get(IMU.class,"imu");
+        RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP, RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
+        imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
     }
 
     @Override
     public void start() {
-        limelight3A.start();
+        limelight.start();
     }
 
     @Override
     public void loop() {
-        LLResult llResult = limelight3A.getLatestResult();
-        if(llResult != null & llResult.isValid()) {
-            telemetry.addData("Target X Offset", llResult.getTx());
-            telemetry.addData("Target Y Offset", llResult.getTy());
-            telemetry.addData("Target Area Offset", llResult.getTa());
-
+        YawPitchRollAngles orientation = imu.getRobotYawPitchRollAngles();
+        limelight.updateRobotOrientation(orientation.getYaw());
+        LLResult llResult = limelight.getLatestResult();
+        if(llResult != null && llResult.isValid()){
+            Pose3D botPose = llResult.getBotpose_MT2();
+            telemetry.addData("Tx", llResult.getTx());
+            telemetry.addData("Ty", llResult.getTy());
+            telemetry.addData("Ta", llResult.getTa());
         }
     }
-
 }
