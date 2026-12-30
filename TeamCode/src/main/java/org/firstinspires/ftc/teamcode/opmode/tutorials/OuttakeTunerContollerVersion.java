@@ -2,7 +2,7 @@ package org.firstinspires.ftc.teamcode.opmode.tutorials;
 
 import com.acmerobotics.dashboard.FtcDashboard;
 import com.acmerobotics.dashboard.config.Config;
-import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
+//import com.acmerobotics.dashboard.telemetry.TelemetryPacket;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.Utility;
 import com.qualcomm.robotcore.hardware.DcMotor;
@@ -13,7 +13,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 @Config
 @Utility(name = "OuttakeTuner")
-public class OuttakeTuner extends OpMode {
+public class OuttakeTunerContollerVersion extends OpMode {
 
     private FtcDashboard ftcDashboard;
     private Telemetry dashboardTelemetry;
@@ -32,6 +32,7 @@ public class OuttakeTuner extends OpMode {
     @Override
     public void init() {
         ftcDashboard = FtcDashboard.getInstance();
+        dashboardTelemetry = ftcDashboard.getTelemetry();
         ftcDashboard.setTelemetryTransmissionInterval(25);
 
         motorOuttake = hardwareMap.get(DcMotorEx.class, "motor_outtake");
@@ -51,14 +52,23 @@ public class OuttakeTuner extends OpMode {
             highestVelocity = currentVelocity;
         }
 
-        TelemetryPacket packet = new TelemetryPacket();
-        packet.put("p", p);
-        packet.put("i", i);
-        packet.put("d", d);
-        packet.put("f", f);
-        packet.put("target", target);
-        packet.put("outtakeVelocity", currentVelocity);
-        ftcDashboard.sendTelemetryPacket(packet);
+
+        if (gamepad1.y) {
+            target = target + 10;
+        }
+        else if (gamepad1.a) {
+            target = target - 10;
+        }
+
+//        TelemetryPacket packet = new TelemetryPacket();
+//        packet.put("target", target);
+//        packet.put("outtakeVelocity", currentVelocity);
+//        ftcDashboard.sendTelemetryPacket(packet);
+
+        dashboardTelemetry.addData("Current Velocity: ", currentVelocity);
+        dashboardTelemetry.addData("Highest Velocity: ", highestVelocity);
+        dashboardTelemetry.addData("Target: ", target);
+        dashboardTelemetry.update();
 
         telemetry.addData("Current Velocity: ", currentVelocity);
         telemetry.addData("Highest Velocity: ", highestVelocity);
