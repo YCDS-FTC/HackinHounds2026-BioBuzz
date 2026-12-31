@@ -31,7 +31,7 @@ public class OuttakeTuner extends OpMode {
     public static double d = 0.0;
     public static double f = 2.9;
     public static double ks = 230;
-    public static double target_rpm = -2200;
+    public static double target_rpm = -2250;
 
     @Override
     public void init() {
