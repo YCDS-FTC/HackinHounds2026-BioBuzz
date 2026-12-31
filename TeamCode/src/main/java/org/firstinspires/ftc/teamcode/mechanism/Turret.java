@@ -15,7 +15,6 @@ import org.firstinspires.ftc.teamcode.util.Convert;
 @Config
 public class Turret {
 
-
     private Servo servoHood, servoTurretSwivel;
     private MotorEx motorOuttake;
     private PIDFController shooterController;
@@ -42,7 +41,8 @@ public class Turret {
     public static double d = 0.0;
     public static double f = 2.9;
     public static double ks = 230;
-    public static double target_rpm = -2250;
+    private static final double DESIRED_SHOOTER_RPM = -2250;
+    public static double target_rpm = DESIRED_SHOOTER_RPM;
     private static double GOBILDA_MOTOR_6000RPM_PPR = 28;
     private static double GOBILDA_MOTOR_6000RPM_RPM = 6000;
 
@@ -54,7 +54,7 @@ public class Turret {
         motorOuttake = new MotorEx(hardwareMap, "motor_outtake", GOBILDA_MOTOR_6000RPM_PPR, GOBILDA_MOTOR_6000RPM_RPM);
         motorOuttake.setRunMode(Motor.RunMode.VelocityControl);
         motorOuttake.setZeroPowerBehavior(Motor.ZeroPowerBehavior.FLOAT);
-        motorOuttake.setVeloCoefficients(p, 0, 0);
+        motorOuttake.setVeloCoefficients(p, i, d);
         motorOuttake.setFeedforwardCoefficients(ks, f);
         currentShooterState = shooterState.OFF;
         //motorOuttake.setCurrentAlert(MAX_CURRENT, CurrentUnit.AMPS);
@@ -69,29 +69,12 @@ public class Turret {
         servoTurretSwivel.setPosition(swivelAngle);
     }
 
-
-//    private void setOuttakeSpeed() {
-////        if (motorOuttake.isOverCurrent() || overCurrentCount > MAX_OVERCURRENT_COUNT) {
-////            overCurrentCount++;
-////            motorOuttake.setPower(0.0);
-////        }
-////        else {
-//            motorOuttake.setPower(outtakeSpeed);
-////        }
-//    }
-
     public void enableOuttake() {
-        motorOuttake.setVeloCoefficients(p, i, d);
-        motorOuttake.setFeedforwardCoefficients(ks, f);
-        motorOuttake.setVelocity(Convert.rpm_to_ticks(GOBILDA_MOTOR_6000RPM_PPR, target_rpm));
-        currentVelocityTicks = motorOuttake.getVelocity();
+        target_rpm = DESIRED_SHOOTER_RPM;
     }
 
     public void disableOuttake() {
-        motorOuttake.setVeloCoefficients(p, i, d);
-        motorOuttake.setFeedforwardCoefficients(ks, f);
-        motorOuttake.setVelocity(Convert.rpm_to_ticks(GOBILDA_MOTOR_6000RPM_PPR, 0.0));
-        currentVelocityTicks = motorOuttake.getVelocity();
+        target_rpm = 0.0;
     }
 
     public void updateOuttakeState(boolean outtakeOn, boolean outtakeOff) {
@@ -109,16 +92,9 @@ public class Turret {
                 }
                 break;
         }
-
-
-//        if (outtakeOff) {
-//            disableOuttake();
-//        }
-//        else if (outtakeOn) {
-//            enableOuttake();
-//        }
-//        else {
-//            disableOuttake();
-//        }
+//        motorOuttake.setVeloCoefficients(p, i, d);
+//        motorOuttake.setFeedforwardCoefficients(ks, f);
+        motorOuttake.setVelocity(Convert.rpm_to_ticks(GOBILDA_MOTOR_6000RPM_PPR, target_rpm));
+        currentVelocityTicks = motorOuttake.getVelocity();
     }
 }
